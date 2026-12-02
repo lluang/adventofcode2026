@@ -10,10 +10,20 @@ md"""
 """
 
 # ╔═╡ 1a2b3c4d-0001-4000-8000-000000000002
+#VSCODE-MARKDOWN
+md"""
 begin
 	import Pkg
 	Pkg.activate(dirname(@__DIR__))
 	using CSV, DataFrames, Gadfly, Statistics
+end
+"""
+
+# ╔═╡ ce629bdb-f6cc-482f-9375-88865e9b71ed
+begin
+    import Pkg;
+    Pkg.activate(dirname(@__DIR__));
+    using CSV, DataFrames
 end
 
 # ╔═╡ 1a2b3c4d-0001-4000-8000-000000000004
@@ -32,9 +42,6 @@ md"""
 # ╔═╡ 1a2b3c4d-0001-4000-8000-000000000007
 id_counts = sort(combine(groupby(idlist, :id), nrow => :count), :count, rev=true)
 
-# ╔═╡ 1a2b3c4d-0001-4000-8000-000000000008
-first(id_counts, 10)
-
 # ╔═╡ 1a2b3c4d-0001-4000-8000-000000000009
 md"""
 ## Part 3
@@ -43,21 +50,17 @@ md"""
 # ╔═╡ 1a2b3c4d-0001-4000-8000-000000000010
 top3_product = prod(first(id_counts, 3).id)
 
-# ╔═╡ b5e95703-04c8-4498-9ef1-1c6efc575bb3
-last(id_counts, 10)
-
 # ╔═╡ b531994c-8aee-42c5-9bb2-32fa7b537049
 last3_product = prod(last(id_counts, 3).id)
 
 # ╔═╡ Cell order:
 # ╟─1a2b3c4d-0001-4000-8000-000000000001
 # ╠═1a2b3c4d-0001-4000-8000-000000000002
+# ╠═ce629bdb-f6cc-482f-9375-88865e9b71ed
 # ╟─1a2b3c4d-0001-4000-8000-000000000004
 # ╠═1a2b3c4d-0001-4000-8000-000000000005
 # ╟─1a2b3c4d-0001-4000-8000-000000000006
 # ╠═1a2b3c4d-0001-4000-8000-000000000007
-# ╠═1a2b3c4d-0001-4000-8000-000000000008
 # ╟─1a2b3c4d-0001-4000-8000-000000000009
 # ╠═1a2b3c4d-0001-4000-8000-000000000010
-# ╠═b5e95703-04c8-4498-9ef1-1c6efc575bb3
 # ╠═b531994c-8aee-42c5-9bb2-32fa7b537049
