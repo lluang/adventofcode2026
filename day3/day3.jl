@@ -7,9 +7,9 @@ grid = [input[y][x] == '#' ? 1 : 0 for y in eachindex(input), x in eachindex(inp
 # make a list of all x, y coordinates of the grid where the value is 1
 coords = [(x, y) for x in 1:size(grid, 2), y in 1:size(grid, 1) if grid[y, x] == 1]
 # make a list of all rows with at least two coordinates
-rows_with_two_coords = [y for y in 1:size(grid, 1) if sum(grid[y, :]) >= 2]
+#rows_with_two_coords = [y for y in 1:size(grid, 1) if sum(grid[y, :]) >= 2]
 
-# for each row with at least two coordinates, find all pairs of coordinates in that row and check if there is another row with the same pair of coordinates     
+#= # for each row with at least two coordinates, find all pairs of coordinates in that row and check if there is another row with the same pair of coordinates     
 pairs_of_coords = []
 for y in rows_with_two_coords
     coords_in_row = [(x, y) for x in 1:size(grid, 2) if grid[y, x] == 1]
@@ -18,7 +18,7 @@ for y in rows_with_two_coords
             push!(pairs_of_coords, (coords_in_row[i], coords_in_row[j]))
         end
     end
-end
+end =#
 
 # define a function that takes two points in the same row (top edge of a square),
 # then checks if the row `side` units below has trees at the same two x coordinates.
@@ -32,7 +32,7 @@ function find_matching_row(point1, point2, grid)
     return nothing
 end
 
-# for each pair of coordinates, check if a matching bottom row forms a square
+#= # for each pair of coordinates, check if a matching bottom row forms a square
 for pair in pairs_of_coords
     point1 = pair[1]
     point2 = pair[2]
@@ -40,7 +40,7 @@ for pair in pairs_of_coords
     if matching_row !== nothing
         println("Square found with corners: ", point1, ", ", point2, ", (", point1[1], ", ", matching_row, "), (", point2[1], ", ", matching_row, ")")
     end
-end
+end =#
 
 # define a function that takes a list of coordinates and returns the number of squares that can be formed by those coordinates
 function count_squares(coords, grid)
