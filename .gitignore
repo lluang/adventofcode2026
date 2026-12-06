@@ -1,6 +1,8 @@
 # Advent of Code puzzle inputs and problem statements
 */input.txt
+*/input*.txt
 */problem.txt
+*/*.duckdb
 
 # Account code
 accountcode.md
