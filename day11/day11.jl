@@ -1,5 +1,12 @@
 inputtext = readlines("day11/input.txt")
 
+#= 
+    read in each line of inputtext, splits it into two expressions (if more than 5 elements).
+    If there is a second expression that has an if clause, evalute the second expression, then the first expression. 
+    If no second expression, evaluate the first expression  
+
+=#
+
 function run_program(lines::AbstractVector{<:AbstractString}, initial_acc::Int=2026)
     acc = initial_acc
     for line in lines
